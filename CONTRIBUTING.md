@@ -35,7 +35,7 @@ npx serve .
 Open `examples/playground.html`. It imports the compiled output from `dist`,
 so rebuild after changing anything in `src`. React comes from a CDN, so the
 page needs network access. The hosted copy is at
-<https://thilakbhat.github.io/heatmap-ui/>.
+<https://heatmapui.dev/playground>.
 
 ## What the library is trying to be
 
