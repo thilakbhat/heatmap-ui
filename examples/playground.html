@@ -2395,11 +2395,11 @@ const GRAPHS = {
     labelKeys: ["showMonths", "showWeekdays"],
     sample: (s, ctx) => ctx.days.filter(d => d.known !== false).map(d => d.value),
     view: ({ s, common, themeAttr, days }) => h(CalendarHeatmap, {
-      values: days, ...calendarRange(s), unitLabel: "events",
+      values: days, ...calendarRange(s), unitLabel: { one: "event", other: "events" },
       weekStart: WEEK_START[s.weekStart],
       showMonthLabels: s.showMonths, showWeekdayLabels: s.showWeekdays,
       "data-heatmap-theme": themeAttr,
-      tooltip: c => c.known ? `${c.date}: ${c.value} events` : `${c.date}: no data`,
+      tooltip: c => c.known ? `${c.date}: ${c.value} ${c.value === 1 ? "event" : "events"}` : `${c.date}: no data`,
       ...common,
     }),
     code: s => {
@@ -2411,9 +2411,9 @@ const GRAPHS = {
       if (s.weekStart !== "Sunday") lines.push(`  weekStart={${WEEK_START[s.weekStart]}}`);
       if (!s.showMonths) lines.push("  showMonthLabels={false}");
       if (s.showWeekdays) lines.push("  showWeekdayLabels");
-      lines.push('  unitLabel="events"');
+      lines.push('  unitLabel={{ one: "event", other: "events" }}');
       lines.push("  tooltip={(cell) =>");
-      lines.push("    cell.known ? `${cell.date}: ${cell.value} events` : `${cell.date}: no data`}");
+      lines.push("    cell.known ? `${cell.date}: ${cell.value} ${cell.value === 1 ? \"event\" : \"events\"}` : `${cell.date}: no data`}");
       return {
         tag: "CalendarHeatmap",
         setup: ['// days: { date: "2026-09-07", value: 12, known?: false }[]'],

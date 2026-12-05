@@ -42,6 +42,22 @@ test("a day carries an accessible date label", () => {
   assert.match(html, /Monday, September 7, 2026\. 3 commits/);
 });
 
+test("a unit with both forms reads in the singular for one and the plural otherwise", () => {
+  const html = render(CalendarHeatmap, {
+    to: "2026-09-07",
+    weeks: 2,
+    unitLabel: { one: "commit", other: "commits" },
+    values: [
+      { date: "2026-09-05", value: 0 },
+      { date: "2026-09-06", value: 1 },
+      { date: "2026-09-07", value: 2 },
+    ],
+  });
+  assert.match(html, /Saturday, September 5, 2026\. 0 commits"/);
+  assert.match(html, /Sunday, September 6, 2026\. 1 commit"/);
+  assert.match(html, /Monday, September 7, 2026\. 2 commits"/);
+});
+
 test("a day with no data says so rather than reading as zero", () => {
   const html = render(CalendarHeatmap, {
     to: "2026-09-07",

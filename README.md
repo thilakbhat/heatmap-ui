@@ -1,6 +1,6 @@
 # heatmap-ui
 
-![heatmap-ui playground preview](docs/cover.png)
+![heatmap-ui playground preview](https://raw.githubusercontent.com/thilakbhat/heatmap-ui/main/docs/cover.png)
 
 [![CI](https://github.com/thilakbhat/heatmap-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/thilakbhat/heatmap-ui/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@thilakbhat/heatmap-ui.svg)](https://www.npmjs.com/package/@thilakbhat/heatmap-ui)
@@ -175,11 +175,11 @@ import "@thilakbhat/heatmap-ui/styles.css";
 
 **2D calendar view**
 
-![2D calendar heatmap preview in the playground.](docs/playground-2d.png)
+![2D calendar heatmap preview in the playground.](https://raw.githubusercontent.com/thilakbhat/heatmap-ui/main/docs/playground-2d.png)
 
 **3D calendar view**
 
-![3D calendar heatmap preview in the playground, with height-based values and orbit controls.](docs/playground-3d.png)
+![3D calendar heatmap preview in the playground, with height-based values and orbit controls.](https://raw.githubusercontent.com/thilakbhat/heatmap-ui/main/docs/playground-3d.png)
 
 Height is proportional to the actual value: with the default domain, 40 is
 twice as tall as 20. The `scale`, `levels`, and `thresholds` props only affect
@@ -305,10 +305,14 @@ labels and tooltips, so it stays an SVG renderer without an HTML overlay.
   weekStart={1}
   showMonthLabels
   showWeekdayLabels
-  unitLabel="commits"
+  unitLabel={{ one: "commit", other: "commits" }}
   tooltip={(day) => `${day.date}: ${day.value}`}
 />
 ```
+
+Each day's accessible label reads its date and count, such as "Monday,
+September 7, 2026. 12 commits". Give `unitLabel` both forms so a count of 1
+reads "1 commit"; a single string is used for every count.
 
 ### Today and the days ahead
 

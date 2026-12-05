@@ -15,6 +15,17 @@ const MONTHS = [
 ] as const;
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
+/** The unit in a day's default label: one word for every count, or a singular and a plural form. */
+export type CalendarUnitLabel = string | { one: string; other: string };
+
+const PLURALS = new Intl.PluralRules("en-US");
+
+/** The unit for a count, in its singular form when the count calls for it and both forms are given. */
+function unitFor(label: CalendarUnitLabel, value: number): string {
+  if (typeof label === "string") return label;
+  return PLURALS.select(value) === "one" ? label.one : label.other;
+}
+
 export type CalendarDay = {
   /** ISO date, YYYY-MM-DD. */
   date: string;
@@ -50,7 +61,12 @@ type CalendarOptions = {
   showWeekdayLabels?: boolean;
   /** Which weekday rows to label. Defaults to every other one. */
   weekdayLabelRows?: readonly number[];
-  unitLabel?: string;
+  /**
+   * The unit after each day's count in its default label, such as "commits".
+   * Give both forms, `{ one: "commit", other: "commits" }`, so a count of 1
+   * reads "1 commit".
+   */
+  unitLabel?: CalendarUnitLabel;
   tooltip?: (day: CalendarCell) => ReactNode;
   cellLabel?: (day: CalendarCell) => string;
 };
@@ -315,7 +331,8 @@ function useCalendarProps<
         timeZone: "UTC",
       });
       if (!resolved.known) return readable + ". No data.";
-      return readable + ". " + resolved.value + (unitLabel ? " " + unitLabel : "");
+      const unit = unitFor(unitLabel, resolved.value);
+      return readable + ". " + resolved.value + (unit ? " " + unit : "");
     },
     ...heatmapProps,
   };
