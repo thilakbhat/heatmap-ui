@@ -1,8 +1,9 @@
 name: Playground
 
-# Builds examples/playground.html into a self-contained static site and
-# publishes it to GitHub Pages. The playground imports the compiled library
-# from ../dist, which is gitignored, so the site is assembled at deploy time.
+# The playground lives at https://heatmapui.dev/playground, which builds it
+# from examples/playground.html at the release tag the site installs. This
+# workflow keeps the old GitHub Pages address working: every path on it sends
+# the reader, and search engines, to the playground on heatmapui.dev.
 
 on:
   push:
@@ -23,33 +24,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-
-      - name: Assemble the site
+      - name: Assemble the redirect
         run: |
-          mkdir -p site/dist site/src
-          cp -R dist/. site/dist/
-          cp src/styles.css site/src/styles.css
-          # The playground sits one level down in the repo and reaches up with
-          # ../ ; at the site root the same files sit alongside it.
-          # ./ matters: a module specifier without it is a *bare* specifier
-          # and would go to the import map instead of the file next to us.
-          sed -e 's|\.\./src/|./src/|g' -e 's|\.\./dist/|./dist/|g' \
-            examples/playground.html > site/index.html
-          # Fail loudly rather than deploying a page with dead references.
-          if grep -q '\.\./' site/index.html; then
-            echo "Unrewritten ../ reference left in site/index.html:"
-            grep -n '\.\./' site/index.html
-            exit 1
-          fi
-          test -s site/dist/index.js
-          test -s site/src/styles.css
+          mkdir -p site
+          # Pages cannot send a 301, so the page does it three ways: a
+          # canonical link and an instant meta refresh, which crawlers treat
+          # as a permanent move, and a script that keeps any #fragment.
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>heatmap-ui playground has moved</title>
+          <link rel="canonical" href="https://heatmapui.dev/playground">
+          <meta http-equiv="refresh" content="0; url=https://heatmapui.dev/playground">
+          <script>location.replace("https://heatmapui.dev/playground" + location.hash);</script>
+          </head>
+          <body>
+          <p>The playground has moved to <a href="https://heatmapui.dev/playground">heatmapui.dev/playground</a>.</p>
+          </body>
+          </html>
+          HTML
+          # Old deep links, such as the compiled files the playground used to
+          # load, land on Pages' 404 page; send those to the playground too.
+          cp site/index.html site/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

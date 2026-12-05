@@ -48,7 +48,7 @@
     "typescript": "^5.0.0"
   },
   "repository": { "type": "git", "url": "git+https://github.com/thilakbhat/heatmap-ui.git" },
-  "homepage": "https://thilakbhat.github.io/heatmap-ui/",
+  "homepage": "https://heatmapui.dev",
   "bugs": { "url": "https://github.com/thilakbhat/heatmap-ui/issues" },
   "author": "thilakbhat",
   "keywords": [

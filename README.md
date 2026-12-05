@@ -10,7 +10,7 @@ A headless heatmap toolkit for React. Eight cell shapes, an interactive 3D mode
 that runs on plain SVG, and control over every colour, size and label on the
 grid.
 
-**[Try it in the playground →](https://thilakbhat.github.io/heatmap-ui/)**
+**[Try it in the playground →](https://heatmapui.dev/playground)** · [Use cases and examples](https://heatmapui.dev/use-cases)
 
 ```bash
 npm install @thilakbhat/heatmap-ui
@@ -580,7 +580,7 @@ scrolls within `.heatmap__viewport`. Row labels and the legend sit outside it.
 
 ## Playground
 
-**<https://thilakbhat.github.io/heatmap-ui/>**. No install required.
+**<https://heatmapui.dev/playground>**. No install required.
 
 To run it from your working copy:
 
