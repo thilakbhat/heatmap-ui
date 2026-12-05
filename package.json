@@ -1,6 +1,6 @@
 {
   "name": "@thilakbhat/heatmap-ui",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "A headless heatmap toolkit for React. Any grid, eight cell shapes, a 3D SVG mode, and full control of colour, size and layout.",
   "license": "MIT",
   "type": "module",
@@ -25,10 +25,7 @@
     "dist",
     "src/styles.css",
     "README.md",
-    "LICENSE",
-    "docs/cover.png",
-    "docs/playground-2d.png",
-    "docs/playground-3d.png"
+    "LICENSE"
   ],
   "sideEffects": ["**/*.css"],
   "scripts": {
